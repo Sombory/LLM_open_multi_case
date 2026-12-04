@@ -1,0 +1,35 @@
+# Config base (mismo esquema que based-config.yaml de los repos de DS).
+# Placeholders <...>: completar en GitLab corporativo. NO commitear IDs de cuenta, subnets ni secretos en GitHub.
+project:
+  build_id: experiments
+  project_name: ds-llm-casos-fintech
+  repository_name: ds-llm-casos-fintech
+region: us-east-1
+buckets:
+  data: nx-mlops-mlpipelines-<env>-data-<aws_account_id>
+  code: nx-mlops-mlpipelines-<env>-code-<aws_account_id>
+snowflake_secret_name: <snowflake-sagemaker-env>      # nombre del secreto, nunca el valor
+network:
+  security_group_ids: [<sg-id>]
+  subnets: [<subnet-a>, <subnet-b>, <subnet-c>]
+images:   # se resuelven con PipelineUtils.resolve_image en el pipeline
+  get_data: get-data-sf
+  llm_inference: llm-inference          # imagen a crear: python + torch CPU + este paquete
+instance_types:
+  query: ml.m5.xlarge
+  llm_cpu: ml.m5.2xlarge                 # Qwen2.5-0.5B / 1.5B
+  llm_gpu: ml.g5.xlarge                  # modelos 3B-8B
+
+llm:                                     # principales
+  model: Qwen/Qwen2.5-0.5B-Instruct
+  temperature: 0.0
+  max_new_tokens: 256
+  # opcionales
+  backend: hf                            # hf | openai_compat | bedrock | mock
+  top_p: 1.0
+  base_url: null                         # p. ej. http://localhost:11434/v1 (Ollama)
+
+rag:
+  docs_dir: data/knowledge_base
+  embedder: intfloat/multilingual-e5-small
+  k: 3

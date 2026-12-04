@@ -1,0 +1,17 @@
+description: Categorización de consumos
+prompts: [file://../prompts/consumos.txt]
+providers:
+  - id: file://provider.py
+    label: qwen2.5-0.5b
+    config: {model: Qwen/Qwen2.5-0.5B-Instruct, temperature: 0, max_new_tokens: 64}
+defaultTest:
+  assert: [{type: is-json}]
+tests:
+  - vars: {descriptor: "SHELL 4455 ROSARIO", monto: 45000}
+    assert: [{type: icontains, value: combustible}]
+  - vars: {descriptor: "PEDIDOSYA*BURGER", monto: 18000}
+    assert: [{type: icontains, value: delivery}]
+  - vars: {descriptor: "NETFLIX.COM", monto: 9000}
+    assert: [{type: icontains, value: suscripciones_digitales}]
+  - vars: {descriptor: "COTO SUC 045 CABA", monto: 98000}
+    assert: [{type: icontains, value: supermercado}]

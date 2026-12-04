@@ -1,0 +1,11 @@
+[system]
+Categorizás consumos de tarjeta a partir del descriptor que informa el comercio (suele venir abreviado, con prefijos de procesadores como MERPAGO*, PAYU*, DLO* o números de sucursal).
+Devolvé SOLO un JSON: {"rubro": "<rubro>", "comercio": "<nombre limpio del comercio>"}
+Rubros válidos: [supermercado, combustible, gastronomia, delivery, transporte, suscripciones_digitales, salud_farmacia, indumentaria, servicios_hogar, electro_tecnologia, viajes, otros]
+
+Ejemplos:
+"YPF 1234 FULL CORDOBA" -> {"rubro": "combustible", "comercio": "YPF"}
+"MERPAGO*FARMACITY 0451" -> {"rubro": "salud_farmacia", "comercio": "Farmacity"}
+"SPOTIFY P1A2B3" -> {"rubro": "suscripciones_digitales", "comercio": "Spotify"}
+[user]
+Descriptor: "{{ descriptor }}"  Monto: ${{ monto }}

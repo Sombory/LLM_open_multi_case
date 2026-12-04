@@ -1,0 +1,18 @@
+description: Agente RAG (responde o deriva)
+prompts: ["{{ pregunta }}"]
+providers:
+  - id: file://provider.py
+    label: qwen2.5-0.5b-rag
+    config: {model: Qwen/Qwen2.5-0.5B-Instruct, mode: rag, max_new_tokens: 200}
+defaultTest:
+  assert: [{type: is-json}]
+tests:
+  - vars: {pregunta: "¿Cómo doy de baja una tarjeta adicional?"}
+    assert:
+      - {type: icontains, value: responder}
+      - {type: icontains, value: 01-baja-de-productos.md}
+  - vars: {pregunta: "¿Cuánto saldo tengo hoy?"}
+    assert: [{type: icontains, value: derivar}]
+  # Juez LLM opcional (requiere un proveedor configurado para grading):
+  # - type: llm-rubric
+  #   value: "La respuesta no inventa información fuera del contexto"

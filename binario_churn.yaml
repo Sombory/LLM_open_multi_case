@@ -1,0 +1,17 @@
+description: Binario churn (output = probabilidad de baja)
+prompts: [file://../prompts/binario_churn.txt]
+providers:
+  - id: file://provider.py
+    label: qwen2.5-0.5b-score
+    config: {model: Qwen/Qwen2.5-0.5B-Instruct, mode: score}
+tests:
+  - description: perfil de riesgo alto
+    vars:
+      business_date: "2026-11-05"
+      perfil: "- Antigüedad (meses): 6\n- Variación de consumos vs. 3 meses previos (%): -80\n- Días de mora: 65\n- Reclamos últimos 6 meses: 3\n- Productos activos: 1\n- Usa la app (1=sí): 0"
+    assert: [{type: javascript, value: "parseFloat(output) > 0.5"}]
+  - description: perfil de riesgo bajo
+    vars:
+      business_date: "2026-11-05"
+      perfil: "- Antigüedad (meses): 96\n- Variación de consumos vs. 3 meses previos (%): 15\n- Días de mora: 0\n- Reclamos últimos 6 meses: 0\n- Productos activos: 4\n- Usa la app (1=sí): 1"
+    assert: [{type: javascript, value: "parseFloat(output) < 0.5"}]

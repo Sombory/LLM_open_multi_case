@@ -1,0 +1,24 @@
+# npx promptfoo@latest eval -c evals/reclamos.yaml   |   npx promptfoo@latest view
+description: Clasificación de reclamos
+prompts: [file://../prompts/reclamos.txt]
+providers:
+  - id: file://provider.py
+    label: qwen2.5-0.5b
+    config: {model: Qwen/Qwen2.5-0.5B-Instruct, temperature: 0, max_new_tokens: 128}
+  # Comparar con otro modelo (descomentar):
+  # - id: file://provider.py
+  #   label: qwen2.5-1.5b
+  #   config: {model: Qwen/Qwen2.5-1.5B-Instruct, temperature: 0, max_new_tokens: 128}
+  # - id: ollama:chat:qwen2.5:0.5b        # si usás Ollama local (el prompt llega como un solo mensaje)
+defaultTest:
+  assert:
+    - type: is-json
+tests:
+  - vars: {canal: app, texto: "No reconozco una compra de 120.000 en una tienda de ropa"}
+    assert: [{type: javascript, value: "JSON.parse(output.match(/\\{[\\s\\S]*\\}/)[0]).motivo === 'desconocimiento_consumo'"}]
+  - vars: {canal: web, texto: "Me cobraron dos veces el resumen de octubre"}
+    assert: [{type: javascript, value: "JSON.parse(output.match(/\\{[\\s\\S]*\\}/)[0]).motivo === 'cobro_indebido'"}]
+  - vars: {canal: telefono, texto: "Quiero dar de baja la tarjeta"}
+    assert: [{type: javascript, value: "JSON.parse(output.match(/\\{[\\s\\S]*\\}/)[0]).motivo === 'baja_producto'"}]
+  - vars: {canal: app, texto: "La app no abre desde la última actualización"}
+    assert: [{type: javascript, value: "JSON.parse(output.match(/\\{[\\s\\S]*\\}/)[0]).motivo === 'problema_app'"}]

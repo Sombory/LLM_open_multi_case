@@ -1,0 +1,21 @@
+id_reclamo,canal,texto,motivo_real
+R000,app,No reconozco un consumo de 85.000 en una tienda online que nunca usé,desconocimiento_consumo
+R001,web,Me debitaron dos veces el seguro de la tarjeta este mes,cobro_indebido
+R002,telefono,"Quiero dar de baja la tarjeta, ya no la uso y me siguen cobrando mantenimiento",baja_producto
+R003,app,Hace 20 días devolví una compra y todavía no veo el reintegro en el resumen,demora_reintegro
+R004,app,La app se cierra cada vez que quiero ver el resumen,problema_app
+R005,sucursal,"Me atendieron muy mal en la sucursal, nadie me dio una respuesta",atencion
+R006,telefono,"Aparecen tres compras en el exterior que no hice, bloqueen la tarjeta por favor",desconocimiento_consumo
+R007,web,Me cobraron intereses punitorios aunque pagué antes del vencimiento,cobro_indebido
+R008,app,"Si no me solucionan esto me voy a otro banco, cancelen todo",baja_producto
+R009,web,El comercio canceló la compra pero el dinero no volvió,demora_reintegro
+R010,app,No me llega el código de verificación para entrar a la app,problema_app
+R011,app,Esperé 40 minutos en el chat y me cortaron,atencion
+R012,app,"Gracias por resolver rápido lo del plástico, todo bien",otro
+R013,telefono,Me cobraron una comisión por renovación que no me avisaron,cobro_indebido
+R014,web,Hay un débito automático de un gimnasio que di de baja hace meses,desconocimiento_consumo
+R015,app,"No puedo transferir desde la app, me da error 500",problema_app
+R016,sucursal,Quiero cerrar la cuenta y la tarjeta adicional de mi hijo,baja_producto
+R017,web,Reclamo por un contracargo que hice hace 2 meses y sigue sin resolverse,demora_reintegro
+R018,telefono,La persona que me atendió no sabía nada y me pasó de área cinco veces,atencion
+R019,app,Consulta: ¿cómo cambio la fecha de cierre del resumen?,otro

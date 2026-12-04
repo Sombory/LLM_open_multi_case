@@ -1,0 +1,229 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM Casos Fintech</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: columna de lectura de 960px; selector de caso como pestañas + panel de detalle; bloques de código como "terminal" */
+:root{
+  --bg:#fbf8f5; --surface:#ffffff; --fg:#231c17; --muted:#6e625a; --line:#e8dfd7;
+  --accent:#e2531d; --accent-soft:#fde9df; --code-bg:#211b17; --code-fg:#f3e9e1; --ok:#2f7d4f;
+  --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#16120f; --surface:#1f1915; --fg:#f1e8e1; --muted:#a8998e; --line:#352b25;
+  --accent:#ff7a45; --accent-soft:#3a2219; --code-bg:#0f0c0a; --code-fg:#f1e8e1; --ok:#62c48a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16120f; --surface:#1f1915; --fg:#f1e8e1; --muted:#a8998e; --line:#352b25;
+  --accent:#ff7a45; --accent-soft:#3a2219; --code-bg:#0f0c0a; --code-fg:#f1e8e1; --ok:#62c48a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:3rem}
+header{padding-top:3rem;display:flex;flex-direction:column;gap:1rem}
+.eyebrow{font:500 .75rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(2rem,5vw,3.1rem)/1.05 var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font:700 1.5rem/1.2 var(--f-display);margin:0 0 1rem;text-wrap:balance}
+h3{font:600 1.05rem/1.3 var(--f-body);margin:0}
+p{margin:0;max-width:68ch}
+.lede{font-size:1.125rem;color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font:500 .8rem/1 var(--f-mono);padding:.45rem .65rem;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.chip b{color:var(--accent);font-weight:500}
+section{display:flex;flex-direction:column;gap:1rem}
+code,pre{font-family:var(--f-mono)}
+:not(pre)>code{font-size:.88em;background:var(--accent-soft);padding:.1em .35em;border-radius:4px}
+pre{background:var(--code-bg);color:var(--code-fg);padding:1rem 1.1rem;border-radius:10px;overflow-x:auto;font-size:.82rem;line-height:1.55;margin:0}
+pre .c{color:#a89a8e} pre .k{color:#ffb38f}
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;border-bottom:1px solid var(--line);padding-bottom:.75rem}
+.tab{font:500 .9rem/1 var(--f-body);padding:.6rem .9rem;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab:focus-visible,.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.panel>*{min-width:0}
+.why{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.why div{border-top:2px solid var(--accent);padding-top:.6rem;display:flex;flex-direction:column;gap:.25rem}
+.label{font:500 .72rem/1 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted)}
+/* boxes = cajas de la notebook (secuencia real) */
+.boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:b}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem;display:flex;flex-direction:column;gap:.5rem}
+.box .n{font:700 1.6rem/1 var(--f-display);color:var(--accent)}
+.box code{font-size:.8rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+.tw{overflow-x:auto}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .72rem/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td:first-child{font-family:var(--f-mono);font-size:.85rem;white-space:nowrap}
+.tag{display:inline-block;font:500 .72rem/1 var(--f-mono);padding:.3rem .45rem;border-radius:5px;background:var(--accent-soft);color:var(--accent)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.split>*{min-width:0}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.4rem}
+.copy{font:500 .75rem/1 var(--f-mono);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:.35rem .55rem;border-radius:6px;cursor:pointer}
+.callout{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.4rem}
+ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.3rem}
+a{color:var(--accent)}
+@media (max-width:760px){.panel,.split{grid-template-columns:1fr}.why{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.boxes{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.panel{animation:in .25s ease}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+</head><body>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">ds-llm-casos-fintech · v0.1.0</span>
+  <h1>LLMs open source livianos para casos de negocio fintech</h1>
+  <p class="lede">Una notebook corta con cajas para elegir el caso, los datos, el modelo y el prompt. Misma estructura que los repos de Ciencia de Datos, lista para pasar al GitLab corporativo. Evaluación de prompts con promptfoo.</p>
+  <div class="facts">
+    <span class="chip">modelo <b>Qwen2.5-0.5B-Instruct</b></span>
+    <span class="chip">licencia <b>Apache-2.0</b></span>
+    <span class="chip">corre en <b>CPU</b></span>
+    <span class="chip">hiperparámetros <b>temperature · max_new_tokens</b></span>
+    <span class="chip">evals <b>promptfoo</b></span>
+  </div>
+</header>
+
+<section aria-labelledby="h-cajas">
+  <h2 id="h-cajas">Las cajas de la notebook</h2>
+  <p>La notebook <code>notebooks/01-llm-casos-negocio.ipynb</code> se recorre en este orden. Cada caja es una celda con una o dos variables para cambiar.</p>
+  <div class="boxes">
+    <div class="box"><span class="n">1</span><h3>Caso</h3><code>CASO = "reclamos"</code><span class="note">binario_churn · rag_kb · reclamos · consumos</span></div>
+    <div class="box"><span class="n">2</span><h3>Datos</h3><code>FUENTE = "sample"</code><span class="note">sample · file · s3 (salida de create-dataset) · snowflake</span></div>
+    <div class="box"><span class="n">3</span><h3>Modelo</h3><code>LLMConfig(model=…)</code><span class="note">HF local por defecto; Ollama, vLLM o Bedrock opcionales</span></div>
+    <div class="box"><span class="n">4</span><h3>Prompt</h3><code>load_prompt(…)</code><span class="note">Editar el .txt o generar uno nuevo desde la necesidad</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-casos">
+  <h2 id="h-casos">Los cuatro casos</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="panel" id="panel" role="tabpanel"></div>
+  <p class="note">Las salidas son ilustrativas del formato esperado, no resultados medidos. Los datos de <code>data/sample</code> son sintéticos.</p>
+</section>
+
+<section aria-labelledby="h-modelo">
+  <h2 id="h-modelo">Modelo: uno principal, varios opcionales</h2>
+  <div class="split">
+    <div>
+      <div class="codehead"><span class="label">resources/based-config.yaml</span><button class="copy" data-copy="cfg" id="copy-cfg">Copiar</button></div>
+<pre id="cfg"><span class="k">llm:</span>                       <span class="c"># principales</span>
+  model: Qwen/Qwen2.5-0.5B-Instruct
+  temperature: 0.0
+  max_new_tokens: 256
+  <span class="c"># opcionales</span>
+  backend: hf                <span class="c"># hf | openai_compat | bedrock | mock</span>
+  top_p: 1.0
+  base_url: null             <span class="c"># http://localhost:11434/v1 (Ollama)</span></pre>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Alternativa</th><th>Cuándo</th></tr></thead>
+        <tbody>
+          <tr><td>Qwen2.5-1.5B-Instruct</td><td>Más calidad, sigue en CPU</td></tr>
+          <tr><td>Qwen3-1.7B</td><td>Alibaba, generación nueva (thinking desactivado)</td></tr>
+          <tr><td>Llama-3.2-1B-Instruct</td><td>Meta; aceptar licencia</td></tr>
+          <tr><td>gemma-3-1b-it</td><td>Google; aceptar licencia</td></tr>
+          <tr><td>SmolLM2-1.7B-Instruct</td><td>Apache-2.0, muy liviano</td></tr>
+          <tr><td>Phi-4-mini-instruct</td><td>3.8B, conviene GPU <code>ml.g5.xlarge</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-pf">
+  <h2 id="h-pf">Evaluación con promptfoo</h2>
+  <p>Cada caso tiene su suite en <code>evals/&lt;caso&gt;.yaml</code>. El provider <code>evals/provider.py</code> usa el mismo cliente LLM que la notebook, así que lo que se evalúa es lo que corre en el pipeline. Para comparar modelos, se agrega otro provider en el YAML y promptfoo muestra la matriz lado a lado.</p>
+  <div class="split">
+    <div>
+      <div class="codehead"><span class="label">terminal</span><button class="copy" data-copy="pfcmd" id="copy-pf">Copiar</button></div>
+<pre id="pfcmd">npx promptfoo@latest eval -c evals/reclamos.yaml
+npx promptfoo@latest view</pre>
+    </div>
+    <div>
+      <div class="codehead"><span class="label">evals/reclamos.yaml (extracto)</span></div>
+<pre>prompts: [file://../prompts/reclamos.txt]
+providers:
+  - id: file://provider.py
+    config: {model: Qwen/Qwen2.5-0.5B-Instruct}
+tests:
+  - vars: {texto: "Me cobraron dos veces…"}
+    assert: [{type: javascript,
+      value: "… .motivo === 'cobro_indebido'"}]</pre>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-repo">
+  <h2 id="h-repo">Estructura del repo</h2>
+  <div class="split">
+<pre>ds-llm-casos-fintech/
+├── notebooks/01-llm-casos-negocio.ipynb
+├── prompts/            <span class="c"># 1 .txt por caso</span>
+├── src/llm_cases/      <span class="c"># llm · cases · rag · data · batch</span>
+├── queries/{experiments,inference}/
+├── pipelines/batch_inference/pipeline.py
+├── resources/based-config.yaml
+├── evals/              <span class="c"># promptfoo</span>
+├── data/{sample,knowledge_base}/   <span class="c"># sintéticos</span>
+├── tests/
+├── .gitlab-ci.yml · .github/workflows/ci.yml
+└── .prebuild.sh · CHANGELOG.md · README.md</pre>
+    <div class="callout">
+      <h3>Pasaje a GitLab corporativo</h3>
+      <ul>
+        <li>Completar los placeholders de <code>based-config.yaml</code> (buckets, secreto de Snowflake, red). No subir esos valores a GitHub.</li>
+        <li>Reemplazar las tablas ilustrativas de <code>queries/</code> por las ABT reales.</li>
+        <li>Crear la imagen <code>llm-inference</code> y validar el pipeline con MLOps.</li>
+        <li>El CI ya corre tests y la notebook en modo <code>mock</code>; promptfoo queda como job manual.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="callout" aria-labelledby="h-cumpl">
+  <h3 id="h-cumpl">Datos y cumplimiento</h3>
+  <p class="note">No procesar DNI, CUIL/CUIT, tarjetas, CBU/CVU ni texto sin enmascarar fuera de entornos aprobados. La base de conocimiento de ejemplo es ficticia. Las salidas del LLM son apoyo a la decisión: validar con Riesgos, Compliance y Legales antes de usarlas en crédito, cobranzas o atención regulada.</p>
+</section>
+</div>
+
+<script>
+const CASES=[
+ {id:"binario_churn",name:"Binario · churn",tipo:"binary",
+  que:"Propensión a baja de tarjeta en 3 meses a partir de las features de la ABT, convertidas en un perfil de texto.",
+  why:["Línea base sin entrenar: sirve cuando hay pocas etiquetas o un producto nuevo.","El score sale de los logits del token 1 vs 0, así que se mide AUC, KS y umbral como en 06-threshold-tuner.","La notebook lo compara contra una regresión logística con las mismas features."],
+  inp:"- Antigüedad (meses): 6\n- Variación de consumos vs. 3 meses previos (%): -80\n- Días de mora: 65\n- Reclamos últimos 6 meses: 3\n- Productos activos: 1\n- Usa la app (1=sí): 0",
+  out:"score = P(\"1\")  →  0.0 – 1.0\nmétricas: auc · ks · umbral_f1 · f1"},
+ {id:"rag_kb",name:"Agente RAG",tipo:"rag",
+  que:"Responde consultas con una base de conocimiento en texto (políticas, FAQs, procedimientos) o deriva si no alcanza.",
+  why:["El conocimiento está en documentos, no en tablas.","Busca los fragmentos relevantes (embeddings e5-small o TF-IDF offline) y responde citando la fuente.","Si la consulta pide datos de una cuenta o no hay contexto, deriva en lugar de inventar."],
+  inp:"¿Se puede dar de baja una tarjeta adicional?",
+  out:'{"accion": "responder",\n "respuesta": "Sí, el titular puede darla de baja desde la app…",\n "fuentes": ["01-baja-de-productos.md"]}'},
+ {id:"reclamos",name:"Reclamos",tipo:"extract",
+  que:"Clasifica reclamos de texto libre en motivo, sentimiento y urgencia, con un resumen sin datos personales.",
+  why:["No necesita un dataset etiquetado para arrancar.","Agregar una categoría nueva es editar el prompt, no reentrenar.","Las etiquetas se fuerzan a la lista cerrada; lo que no matchea cae en el valor por defecto."],
+  inp:"Canal: app\nReclamo: \"Aparecen tres compras en el exterior que no hice, bloqueen la tarjeta\"",
+  out:'{"motivo": "desconocimiento_consumo",\n "sentimiento": "negativo",\n "urgencia": "alta",\n "resumen": "Compras en el exterior no reconocidas, pide bloqueo"}'},
+ {id:"consumos",name:"Consumos",tipo:"extract",
+  que:"Asigna rubro y nombre limpio de comercio a partir del descriptor de la transacción.",
+  why:["Los descriptores vienen abreviados y con prefijos de procesadores (MERPAGO*, PAYU*, DLO*).","Aparecen comercios nuevos todos los días; un modelo clásico necesita reentrenar.","Con pocos ejemplos en el prompt (few-shot) cubre la cola larga."],
+  inp:"Descriptor: \"PEDIDOSYA*MCDONALDS\"  Monto: $18.500",
+  out:'{"rubro": "delivery", "comercio": "PedidosYa"}\nmétricas: accuracy · f1_macro'}
+];
+const tabs=document.getElementById("tabs"),panel=document.getElementById("panel");
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function show(i){
+  [...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",String(i===j)));
+  const c=CASES[i];
+  panel.innerHTML=`<div style="grid-column:1/-1;display:flex;flex-direction:column;gap:.4rem"><span class="tag">CASO = "${c.id}" · ${c.tipo}</span><p>${c.que}</p></div>
+  <div class="why">${c.why.map(w=>`<div><span class="label">por qué LLM</span><span>${w}</span></div>`).join("")}</div>
+  <div><div class="codehead"><span class="label">entrada</span></div><pre>${esc(c.inp)}</pre></div>
+  <div><div class="codehead"><span class="label">salida esperada (ilustrativa)</span></div><pre>${esc(c.out)}</pre></div>`;
+}
+CASES.forEach((c,i)=>{const b=document.createElement("button");b.className="tab";b.id="tab-"+c.id;b.setAttribute("role","tab");b.textContent=c.name;b.onclick=()=>show(i);tabs.appendChild(b)});
+show(2);
+document.querySelectorAll(".copy").forEach(btn=>btn.addEventListener("click",()=>{
+  const el=document.getElementById(btn.dataset.copy),txt=el.innerText;
+  navigator.clipboard.writeText(txt).then(()=>{btn.textContent="Copiado";setTimeout(()=>btn.textContent="Copiar",1500)})
+  .catch(()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)});
+}));
+</script>
+</body></html>

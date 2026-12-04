@@ -1,0 +1,11 @@
+[project]
+name = "llm-cases"
+version = "0.1.0"
+description = "Casos de negocio fintech con LLMs open source livianos"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
